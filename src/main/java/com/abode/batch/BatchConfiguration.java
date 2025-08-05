@@ -27,7 +27,10 @@ public class BatchConfiguration {
 			.resource(new ClassPathResource("sample-data.csv"))
 			.delimited()
 			.names("firstName", "lastName")
-			.targetType(Person.class)
+			.fieldSetMapper(fieldSet -> new Person(
+				fieldSet.readString("firstName"),
+				fieldSet.readString("lastName")
+			))
 			.build();
 	}
 
@@ -66,4 +69,9 @@ public class BatchConfiguration {
 			.build();
 	}
 	// end::jobstep[]
+
+	@Bean
+	public DataSourceTransactionManager transactionManager(DataSource dataSource) {
+	    return new DataSourceTransactionManager(dataSource);
+	}
 }
